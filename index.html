@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i luv you sm</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #020510;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Starfield */
+  .stars-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .star-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: var(--min-o); transform: scale(1); }
+    to   { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* Nebula glow */
+  .nebula {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 30% 50%, rgba(120, 40, 200, 0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 70% 40%, rgba(30, 80, 200, 0.10) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 50% 80%, rgba(200, 60, 120, 0.08) 0%, transparent 70%);
+  }
+
+  /* Preloader stars */
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .crack {
+    position: absolute;
+    width: 10%;
+    aspect-ratio: 1;
+    background-color: rgba(254, 243, 252, 0.06);
+    clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    animation: rotate 6s infinite;
+    filter: drop-shadow(0 0 4px rgba(255,220,255,0.4));
+  }
+  .crack:nth-child(1) { top: 5%; left: 5%; }
+  .crack:nth-child(2) { top: 10%; right: 8%; width: 12%; animation-delay: 1s; }
+  .crack:nth-child(3) { bottom: 15%; left: 10%; width: 14%; animation-delay: 1.5s; }
+  .crack:nth-child(4) { bottom: 8%; right: 5%; width: 16%; animation-delay: 2s; }
+  .crack:nth-child(5) { top: 45%; left: 2%; width: 8%; animation-delay: 2.5s; }
+
+  @keyframes rotate { to { rotate: 360deg; } }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 10;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    padding: 3rem 2.5rem 2.5rem;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    backdrop-filter: blur(6px);
+    box-shadow:
+      0 0 60px rgba(150, 80, 255, 0.08),
+      inset 0 0 40px rgba(255,255,255,0.02);
+  }
+
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 30px; height: 30px;
+    border-color: rgba(255,200,255,0.3);
+    border-style: solid;
+  }
+  .card::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .card::after  { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+  .title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.65rem, 2vw, 0.8rem);
+    letter-spacing: 0.35em;
+    color: rgba(200,170,255,0.6);
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    animation: fadeInOut 8s ease-in-out infinite;
+    animation-delay: 0.3s;
+  }
+
+  .star-icon {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 1.5rem;
+    animation: starPulse 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255,220,120,0.8));
+  }
+
+  @keyframes starPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+    50% { transform: scale(1.2) rotate(18deg); opacity: 1; }
+  }
+
+  .poem {
+    color: rgba(240, 228, 255, 0.88);
+    line-height: 2.1;
+    font-size: clamp(1rem, 3vw, 1.18rem);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .poem .line {
+    display: block;
+    animation: lineFade 12s ease-in-out infinite;
+  }
+
+  /* Staggered delays for each line */
+  .poem .line:nth-child(1)  { animation-delay: 0s; }
+  .poem .line:nth-child(2)  { animation-delay: 0.4s; }
+  .poem .line:nth-child(3)  { animation-delay: 0.8s; }
+  .poem .line:nth-child(4)  { animation-delay: 1.2s; }
+  .poem .line:nth-child(5)  { animation-delay: 1.6s; }
+  .poem .line:nth-child(6)  { animation-delay: 2.0s; }
+  .poem .line:nth-child(7)  { animation-delay: 2.4s; }
+  .poem .line:nth-child(8)  { animation-delay: 2.8s; }
+
+  @keyframes lineFade {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    75%  { opacity: 1; }
+    90%  { opacity: 0.15; }
+    100% { opacity: 0; }
+  }
+
+  .italic { font-style: italic; color: rgba(255, 200, 240, 0.75); }
+
+  .divider {
+    margin: 1.8rem auto;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(200,150,255,0.5), transparent);
+    animation: fadeInOut 8s ease-in-out infinite;
+  }
+
+  .credits {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.55rem, 1.5vw, 0.68rem);
+    letter-spacing: 0.3em;
+    color: rgba(180, 150, 220, 0.45);
+    text-transform: uppercase;
+    animation: fadeInOut 10s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  @keyframes fadeInOut {
+    0%   { opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Shooting star */
+  .shoot {
+    position: fixed;
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+    animation: shoot 8s linear infinite;
+    z-index: 1;
+    opacity: 0;
+  }
+  .shoot:nth-child(1) { top: 20%; animation-delay: 2s; }
+  .shoot:nth-child(2) { top: 55%; animation-delay: 6s; }
+
+  @keyframes shoot {
+    0%   { left: -10%; opacity: 0; transform: rotate(-20deg); }
+    5%   { opacity: 1; }
+    30%  { left: 110%; opacity: 0; }
+    100% { left: 110%; opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nebula -->
+<div class="nebula"></div>
+
+<!-- Stars background -->
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- Shooting stars -->
+<div class="shoot"></div>
+<div class="shoot"></div>
+
+<!-- Preloader star shapes (decorative) -->
+<div class="preloader">
+  <div class="crack crack1"></div>
+  <div class="crack crack2"></div>
+  <div class="crack crack3"></div>
+  <div class="crack crack4"></div>
+  <div class="crack crack5"></div>
+</div>
+
+<!-- Quote Card -->
+<div class="card">
+  <p class="title">A Love Written in Starlight</p>
+  <span class="star-icon">✦</span>
+
+  <div class="poem">
+    <span class="line">Nina, you're my star,</span>
+    <span class="line italic">Ikaw ang ilaw ko sa gabi.</span>
+    <span class="line">When I look at the sky,</span>
+    <span class="line italic">Ikaw ang naiisip ko palagi.</span>
+    <span class="line">The stars may be many,</span>
+    <span class="line italic">Pero ikaw lang ang gusto ko.</span>
+    <span class="line">Sa lawak ng space,</span>
+    <span class="line italic">Ikaw ang mundo ko.</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="credits">— by Lhandy &nbsp;✦&nbsp; for Niña</p>
+</div>
+
+<script>
+  // Generate random stars
+  const bg = document.getElementById('starsBg');
+  for (let i = 0; i < 200; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    const size = Math.random() * 2.2 + 0.4;
+    const minO = (Math.random() * 0.3 + 0.1).toFixed(2);
+    const dur  = (Math.random() * 4 + 2).toFixed(1) + 's';
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      --d:${dur}; --min-o:${minO};
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    bg.appendChild(s);
+  }
+</script>
+</body>
+</html>
